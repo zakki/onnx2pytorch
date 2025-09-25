@@ -291,5 +291,7 @@ def convert_operations(onnx_graph, opset_version, batch_dim=0, enable_pruning=Tr
                 )
 
         op_name = "{}_{}".format(node.op_type, node.output[0])
+        # Replace '.' with '_dot_' so the attribute name stays valid for PyTorch tracing
+        op_name = op_name.replace(".", "_dot_")
         op_id = node.output[0]
         yield op_id, op_name, op
