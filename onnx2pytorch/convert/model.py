@@ -225,7 +225,7 @@ class ConvertModel(nn.Module):
 
             # Remove activations that are no longer needed
             for in_op_id in node.input:
-                if in_op_id in still_needed_by:
+                if in_op_id in still_needed_by and in_op_id not in self.output_names:
                     still_needed_by[in_op_id].discard(out_op_id)
                     if len(still_needed_by[in_op_id]) == 0:
                         if in_op_id in activations:
