@@ -1,3 +1,4 @@
+import torch
 import torch.nn.functional as F
 
 from onnx2pytorch.operations.base import Operator
@@ -44,6 +45,8 @@ class Pad(Operator):
             raise TypeError("forward() missing 1 required positional argument: 'pads'")
         if all(p == 0 for p in pads):
             return input
+        if isinstance(value, torch.Tensor):
+            value = value.item()
         out = F.pad(input, list(pads), mode=self.mode, value=value)
         return out
 
