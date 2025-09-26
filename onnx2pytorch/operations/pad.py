@@ -26,7 +26,14 @@ def preprocess_pads(in_activations):
 
 class Pad(Operator):
     def __init__(self, mode="constant", padding=None):
-        self.mode = mode
+        if mode == "edge":
+            self.mode = "replicate"
+        elif mode == "wrap":
+            self.mode == "circular"
+        elif mode in ["constant", "reflect"]:
+            self.mode = mode
+        else:
+            raise NotImplementedError("Padding mode {} not implemented.".format(mode))
         self.padding = padding
         super().__init__()
 
